@@ -954,6 +954,28 @@ PATCHES['unsorted/00176ED8.c'] = PATCHES.get('unsorted/00176ED8.c', []) + [
      'extern void hle_online_hud(int view);\nextern int hle_online_watch_hud(void);\nextern void func_00176E40(Obj *, int);\nvoid func_00176ED8(Obj *obj)\n{\n    hle_online_hud(obj->player);\n    if (hle_online_watch_hud()) { func_00176E40(obj, 0); return; }'),
 ]
 
+# 3-4 player split-screen vertical track minimap (finding 286, port/hle/split_minimap.c): append a
+# full-screen 2D progress bar packet onto D_00513B00 at the start of func_00210460 (func_001B40A0 is
+# NONMATCHING and runs as recompiled asm, so we hook func_00210460 directly).
+PATCHES['unsorted/00210460.c'] = PATCHES.get('unsorted/00210460.c', []) + [
+    ('text', 'extern void func_0025A960(int);',
+     'extern void func_0025A960(int);\nextern void port_split_minimap_draw(void *, int, int);'),
+    ('text', '    count--;',
+     '    port_split_minimap_draw(chain, start, count);\n    count--;'),
+]
+
+# 3-4 player overhead arrow colors (finding 286): retail func_001797A0 passes r->x798C (race rank)
+# to func_0017B848, which maps 1=blue, 2=red, 3=yellow, else=green. With AI riders enabled in 3-4P,
+# human ranks can exceed 4, turning everyone's overhead arrow green. Pass player slot (i + 1) at
+# 3-4 players so each human keeps their own color (P1 blue, P2 red, P3 yellow, P4 green) matching
+# the minimap. 1-2P stays untouched.
+PATCHES['unsorted/001797A0.c'] = PATCHES.get('unsorted/001797A0.c', []) + [
+    ('text', 'extern World D_002AF2C0;',
+     'extern World D_002AF2C0;\nextern struct { char p[0x288]; int x288; } D_004B25A0;'),
+    ('text', 'func_0017B848((RiderMarkerHud *)(obj), x, y, r->x798C, r->x7978, alpha);',
+     'func_0017B848((RiderMarkerHud *)(obj), x, y, D_004B25A0.x288 >= 3 ? (i + 1) : r->x798C, r->x7978, alpha);'),
+]
+
 # WaitForRender's spin enters the kernel and sends a queued render chain the VIF1 interrupt
 # would have sent (port/hle/dma.c, hle_render_wait; issue 22).
 PATCHES['unsorted/001B4618.c'] = PATCHES.get('unsorted/001B4618.c', []) + [
