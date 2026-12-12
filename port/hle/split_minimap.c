@@ -22,7 +22,7 @@ void *func_001FD430(unsigned int size);
 void func_0023D618(int view, int *x, int *y);
 void func_0023D650(int view, int *w, int *h);
 void func_002105A0(void *lists, void *qword, int r, int g, int b, int a);
-void func_002103D8(void *lists, int view, void *packet);
+void func_00210420(void *lists, unsigned int address);
 int port_fx_split_minimap(void);
 
 enum {
@@ -152,13 +152,13 @@ void port_split_minimap_draw(void *chain, int view_start, int num_views)
     opaque[n_opaque++] = (MiniRect){center_x - 3, bar_top - 1, center_x + 3, bar_top + 1, 220, 220, 220, 128};
     opaque[n_opaque++] = (MiniRect){center_x - 3, bar_bottom - 1, center_x + 3, bar_bottom + 1, 255, 220, 80, 128};
 
-    /* Smaller gray dots for AI riders (drawn behind human markers). */
+    /* Smaller gray squares for AI riders (drawn behind human markers). */
     for (int i = humans; i < total && n_opaque < MAX_RECTS - 8; i++) {
         const char *rider = D_002AF2C0 + (size_t)i * RIDER_STRIDE;
         if (*(const int *)(rider + 0x7A5C) == 0) continue;
         float t = rider_progress(rider, start_z, denom);
         int my = bar_top + (int)(t * (float)(bar_h - 1) + 0.5f);
-        opaque[n_opaque++] = (MiniRect){center_x - 2, my - 1, center_x + 2, my + 1, 170, 170, 170, 128};
+        opaque[n_opaque++] = (MiniRect){center_x - 2, my - 1, center_x + 2, my + 2, 175, 175, 175, 128};
     }
 
     /* Color-coded human markers (P4 down to P1 so P1 renders on top on ties). */
@@ -168,9 +168,9 @@ void port_split_minimap_draw(void *chain, int view_start, int num_views)
         if (*(const int *)(rider + 0x7A5C) == 0) continue;
         float t = rider_progress(rider, start_z, denom);
         int my = bar_top + (int)(t * (float)(bar_h - 1) + 0.5f);
-        /* 1 px dark outline + bright colored marker. */
-        opaque[n_opaque++] = (MiniRect){center_x - 5, my - 2, center_x + 5, my + 2, 10, 10, 10, 128};
-        opaque[n_opaque++] = (MiniRect){center_x - 4, my - 1, center_x + 4, my + 1,
+        /* 1 px dark outline + single solid colored square/bar. */
+        opaque[n_opaque++] = (MiniRect){center_x - 4, my - 3, center_x + 4, my + 3, 10, 10, 10, 128};
+        opaque[n_opaque++] = (MiniRect){center_x - 3, my - 2, center_x + 3, my + 2,
                                         player_rgb[i][0], player_rgb[i][1], player_rgb[i][2], 128};
     }
 
@@ -187,12 +187,12 @@ void port_split_minimap_draw(void *chain, int view_start, int num_views)
     q = emit_rects(q, blended, n_blended, 1, n_opaque == 0);
     q = emit_rects(q, opaque, n_opaque, 0, 1);
 
-    /* RET DMA tag (0x60000000 | qwc) returning to D_00513B00's CALL list. */
+    /* RET DMA tag (0x60000000 | qwc) returning to D_00513B00's post-viewport CALL list. */
     uint32_t qwc = (uint32_t)((q - start) / 2 - 1);
     start[0] = (uint64_t)(qwc | 0x60000000u);
     start[1] = 0;
 
-    int target_view = num_views - 1;
-    if (target_view > 3) target_view = 3;
-    func_002103D8(D_00513B00, target_view, start);
+    /* Append onto D_00513B00's post-viewport list (func_00210420, after func_0017B7A8's black
+       4P split-screen crosshair) so the center divider line does not split the markers in two. */
+    func_00210420(D_00513B00, (unsigned int)(uintptr_t)start);
 }

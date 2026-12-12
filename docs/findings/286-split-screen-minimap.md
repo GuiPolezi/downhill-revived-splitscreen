@@ -90,9 +90,10 @@ start-to-finish progress bar), and online rooms.
   split because viewport 0 spans the full screen width, but in 3-4P viewport 0 is only the
   top-left quadrant, so a 3D HUD node there cannot span the center seam.
 - **Full-screen view index in 3-4P:** `D_00513B00` has 4 per-view lists (`002102A8.c`,
-  `00210460.c`), each starting with its quadrant's `SCISSOR_1`. Appending one self-contained GIF
-  packet with full-screen `SCISSOR_1` (`0x40`) to view `num_views - 1` at the start of
-  `func_00210460` draws unscissored across the entire screen on top of all 4 quadrants.
+  `00210460.c`) followed by a post-viewport list at `+0xCA0` (`func_00210420`), where
+  `func_0017B7A8` draws the black 4P split-screen crosshair. Appending our self-contained GIF
+  packet via `func_00210420` (instead of `func_002103D8` on view 3) draws it *after* the black
+  crosshair so the vertical divider line does not slice each marker in half.
 - **`func_001B40A0` is `NONMATCHING` C** (runs as recompiled asm, so `transform.py` rejects
   patches there per finding 165). Hooking `func_00210460` (`00210460.c`, matching C) and checking
   pause state `*(int *)(D_00398C40 + 0x5BE4) == 0` inside `port_split_minimap_draw` avoids
