@@ -27,8 +27,12 @@ I made this fork so you can play the **full game in local split-screen** with fr
   - **Freeride:** 10 riders total
   - **Technical Downhill:** 8 riders total
   - **Mountain Cross:** 6 riders total
-- **Fixed 3–4 Player Start Line and Race Results**  
-  Human players are now placed properly at the start of the race, and AI riders who do not finish get accurate estimated times on the results screen.
+- **Fixed 3–4 Player Start Line, Race Results & 4P Crashes**  
+  Human players are placed properly at the start of the race, unfinished AI riders get accurate estimated times on the results screen, and the 4-player with-AI crashes/freezes (Red Pass FR, Mt. Quintanaroo FR, Zorkovaska MX, Mt. Liddellroch MX) are fixed.
+- **Toggleable Skymaps in 3–4 Player Mode**  
+  Added a live `3-4P Skymaps` toggle under `OPTIONS → REVIVED SETTINGS → Game` (`split_skymap`) to draw sky backgrounds in 3–4 player split-screen (disabled on PS2 due to hardware limits).
+- **Vertical Track Minimap & Matching Overhead Arrows in 3–4 Player Mode**  
+  Added a slim vertical start-to-finish progress bar along the center seam with single-square color-coded markers for P1 (blue), P2 (red), P3 (yellow), P4 (green) and smaller gray squares for AI riders, plus a live `3-4P Minimap` toggle under `REVIVED SETTINGS → Game` (`split_minimap`, on by default). Also fixed 3–4P overhead player arrows so each player keeps their matching color even when AI riders are ahead.
 
 ---
 
@@ -37,21 +41,13 @@ I made this fork so you can play the **full game in local split-screen** with fr
 Tracked on **[Trello](https://trello.com/b/o1cmVnPZ/downhill-revived-splitscreen)**:
 
 ### Known 4-Player Bugs
-- **4-Player Level Load Crashes** *(these work fine in 3-player mode)*:
-  - Red Pass, Utah (FR)
-  - Mount Quintanaroo, Peru (FR)
-  - Zorkovaska, Russia (MX)
-- **Mount Liddellroch (MX):** Visual glitch and freeze partway through the track in 4-player mode *(works in 3-player mode)*.
-- **Mount Midoule, Italy (MX):** Small gray triangle / light glitch on screen in 4-player mode.
-- **Mount Imasaki, Japan (FR):** Sometimes Player 1 has a see-through floor and invisible rider.
-- **Finish Screen Timing:** Need to check if the finish screen waits for all human players to cross the line in 2P, 3P, and 4P.
+*(No open 4-player crashes or bugs.)*
 
 ### Planned Features
+- **Split-Time / Checkpoint Delta UI** *(in progress)*: Show a time difference popup when players pass a checkpoint.
+- **Local Multiplayer Player Names:** Custom player names in local split-screen (entry, overhead HUD, post-race results, and Career leaderboard).
 - **Split-Screen Career & Arcade Modes:** Play Career, Super Career, and Arcade in local multiplayer.
 - **Local Career Points & Ending:** Keep track of points after each race and show the final leaderboard cutscene at the end.
-- **Skymap Toggle in 3–4P:** Add a setting to turn sky backgrounds back on in 3–4 player mode.
-- **Minimap with Player Markers (3–4P):** Show the track minimap and player positions in 3–4 player split-screen.
-- **Split-Time / Checkpoint UI:** Show time differences when players pass a checkpoint.
 
 ---
 

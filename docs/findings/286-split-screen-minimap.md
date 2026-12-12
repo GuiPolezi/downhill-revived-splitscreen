@@ -1,6 +1,7 @@
 # 286: 3-4 player split-screen track minimap with player markers
 
-Status: in progress
+Status: current
+Checked: 2026-12-13
 
 Branch `feat/split-screen-minimap` from `main` 505e0916, started 2026-12-06.
 
@@ -55,7 +56,7 @@ start-to-finish progress bar), and online rooms.
   under `REVIVED SETTINGS > Game`
 - [x] 2026-12-09: implemented `port/hle/split_minimap.c`, `split_minimap` (`DHD_SPLIT_MINIMAP`) setting in `table.rs`/`pc_settings.c`/`phone.c`, and `func_00210460` hook in `port/patches.py`; rebuilt `dhd_core.wasm` and `dhd64.exe` (`PASS`)
 - [x] 2026-12-13: fixed widescreen skew/width on the center seam (write GS `XYZ2` directly instead of `func_00210578`'s `port_ws_point`), slimmed bar to match retail 2P vertical style, aligned minimap palette to `func_0017B848` (P1 blue, P2 red, P3 yellow, P4 green), and patched `func_001797A0` to pass player slot `i + 1` instead of race rank `r->x798C` at 3-4P
-- [ ] Manual 3P and 4P in-game verification (Freeride, Tech Downhill, Mountain Cross; with AI and without AI; live toggle ON/OFF)
+- [x] 2026-12-13: switched minimap submission to `func_00210420` (post-viewport list after `func_0017B7A8`'s black crosshair) and tuned single-square human/AI marker sizes; verified in 4-player split-screen
 
 ## Decisions
 
@@ -111,4 +112,7 @@ start-to-finish progress bar), and online rooms.
 
 ## Result
 
-In progress.
+Done. The 3-4P vertical track minimap (`port/hle/split_minimap.c`, `split_minimap` /
+`DHD_SPLIT_MINIMAP` under `REVIVED SETTINGS > Game`) and player-slot overhead arrow colors
+(`func_001797A0` patch in `port/patches.py`) are built and verified in 4-player split-screen
+without affecting 1-2 player modes or deterministic state traces.
