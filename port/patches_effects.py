@@ -68,11 +68,16 @@ def add(PATCHES):
           '    { extern void port_fx_haze_word(unsigned int *); port_fx_haze_word((unsigned int *)&p6->x4); }'))
     # 3-4P skymaps: retail skips func_00216690 when func_0023D608() >= 3 (PS2 hardware limits);
     # func_001589A8 already registers the skymap node for all 3-4 viewports via func_0023D0B0.
+    # 3-4P bottle throw target flash & dynamic rider lighting (finding 289): retail downgrades
+    # lit VU1 programs D_1050/D_12F0 to unlit D_1638/D_6F0 via func_0022F870(0, ...) at >= 3P,
+    # discarding func_0012D660's per-viewport red blinking flash and rider lighting.
     more('00215B68.c',
          ('text', 'extern void func_00216690(int arg);',
           'extern int port_fx_split_skymap(void);\nextern void func_00216690(int arg);'),
          ('text', ' if(D_0029E200 && func_0023D608()<3) {',
-          ' if(D_0029E200 && (func_0023D608()<3 || port_fx_split_skymap())) {'))
+          ' if(D_0029E200 && (func_0023D608()<3 || port_fx_split_skymap())) {'),
+         ('text', '    if (func_0023D608() >= 3) {\n        func_0022F870(0, (void *)0x70000000);\n    }',
+          '    if (0 && func_0023D608() >= 3) {\n        func_0022F870(0, (void *)0x70000000);\n    }'))
     # 3-4P checkpoint split-time board (finding 287): retail only loads 0x1FA4 for players 0-1 and
     # only initializes 0x1FA5/0x1FA6 textures for players 0-1, then skips populating (func_0017C2A0),
     # positioning (func_00176A80), and drawing/stepping (func_00176ED8) at 3-4 players.
