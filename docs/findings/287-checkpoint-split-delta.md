@@ -74,11 +74,17 @@ layouts, and online rooms.
 
 ## Surprises
 
-- **All split-board assets already load at 3-4 players.** `case_1FA4` in `func_00175A78`
-  (`src/unsorted/00175A78.c`) calls `func_00176090(&obj->players[index], msg)` unconditionally for
-  all player indices, and `func_0017C010` sets `obj->x1310 = 300` without a `< 3` gate. Only
-  `func_0017C2A0` (line 112), `func_00176A80` (line 47), and `func_00176ED8` (line 194) skipped
-  it at 3-4 players.
+- **The disc's HUD asset only ships `0x1FA4` split boards for players 0 and 1, and `case_1FA5`/`case_1FA6`
+  in `00175A78.c` only initialized name/digit UV tables for `players[0]` and `players[1]`.**
+  As a result, `players[2]` and `players[3]` had `xF84 == 0` and never displayed the split board.
+  Patching `00175A78.c` so `case_1FA4` also creates `Link`s for `players[2]` (from `index == 0`)
+  and `players[3]` (from `index == 1`), and `case_1FA5`/`case_1FA6` also populate `players[2]` and
+  `players[3]`, enables the board on all 4 quadrants.
+- **Unscaled 1P `x11F0` (`-22.0, 19.65, 7.24`) clipped off the left edge of 3-4P quadrants.**
+  In 3-4P, the quadrant camera is narrower at depth `19.65` than 1P's `focal=277` view. Adjusting
+  the 3-4P offset in `func_00176A80` to `{x11F0[0] + 3.5f, x11F0[1] * 1.40f, x11F0[2] * 0.65f}`
+  scales the board down to match 2P vertical split (`findings4_2.PNG`), shifts the times cleanly
+  onto the screen, and places it below the top checkpoint bonus banner.
 
 ## Result
 

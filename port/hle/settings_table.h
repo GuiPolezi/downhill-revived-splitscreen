@@ -37,6 +37,7 @@ static const SettingChoice setting_choices_perf_counter[] = {{"0", "OFF"}, {"1",
 static const SettingChoice setting_choices_unlock_all[] = {{"0", "OFF"}, {"1", "ON"}};
 static const SettingChoice setting_choices_split_skymap[] = {{"0", "OFF"}, {"1", "ON"}};
 static const SettingChoice setting_choices_split_minimap[] = {{"0", "OFF"}, {"1", "ON"}};
+static const SettingChoice setting_choices_split_delta[] = {{"0", "OFF"}, {"1", "ON"}};
 static const SettingChoice setting_choices_touch_preset[] = {{"thumb", "Thumb zones"}, {"classic", "Classic pad"}};
 static const SettingChoice setting_choices_touch_hand[] = {{"right", "Right"}, {"left", "Left"}};
 static const SettingChoice setting_choices_touch_steer[] = {{"stick", "Stick"}, {"tilt", "Tilt"}, {"dpad", "D-pad"}};
@@ -86,6 +87,7 @@ static const SettingInfo setting_table[] = {
     {"unlock_all", "DHD_UNLOCK_ALL", "0", setting_choices_unlock_all, 2},
     {"split_skymap", "DHD_SPLIT_SKYMAP", "0", setting_choices_split_skymap, 2},
     {"split_minimap", "DHD_SPLIT_MINIMAP", "0", setting_choices_split_minimap, 2},
+    {"split_delta", "DHD_SPLIT_DELTA", "0", setting_choices_split_delta, 2},
     {"touch_preset", "DHD_TOUCH_PRESET", "classic", setting_choices_touch_preset, 2},
     {"touch_hand", "DHD_TOUCH_HAND", "right", setting_choices_touch_hand, 2},
     {"touch_steer", "DHD_TOUCH_STEER", "stick", setting_choices_touch_steer, 3},

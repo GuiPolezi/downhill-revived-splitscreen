@@ -19,7 +19,7 @@ port/patches.py's PATCHES (same entry kinds, same checks).
   and MSCNT words are VIF NOPs.
 """
 
-FX = 'extern int port_fx_shadows(void), port_fx_lens_flare(void), port_fx_particles(void), port_fx_split_skymap(void);\n'
+FX = 'extern int port_fx_shadows(void), port_fx_lens_flare(void), port_fx_particles(void), port_fx_split_skymap(void), port_fx_split_delta(void);\n'
 
 
 def add(PATCHES):
@@ -64,3 +64,50 @@ def add(PATCHES):
           'extern int port_fx_split_skymap(void);\nextern void func_00216690(int arg);'),
          ('text', ' if(D_0029E200 && func_0023D608()<3) {',
           ' if(D_0029E200 && (func_0023D608()<3 || port_fx_split_skymap())) {'))
+    # 3-4P checkpoint split-time board (finding 287): retail only loads 0x1FA4 for players 0-1 and
+    # only initializes 0x1FA5/0x1FA6 textures for players 0-1, then skips populating (func_0017C2A0),
+    # positioning (func_00176A80), and drawing/stepping (func_00176ED8) at 3-4 players.
+    more('00175A78.c',
+         ('text', '    case_1FA4:\n        func_00176090(&obj->players[index], msg);\n        goto end;',
+          '    case_1FA4:\n        func_00176090(&obj->players[index], msg);\n'
+          '        if (D_004B2828[0] >= 3 && index == 0) func_00176090(&obj->players[2], msg);\n'
+          '        if (D_004B2828[0] >= 4 && index == 1) func_00176090(&obj->players[3], msg);\n        goto end;'),
+         ('text', '        if (D_004B2828[0] >= 2)\n            func_00176138(&obj->players[1], msg);',
+          '        if (D_004B2828[0] >= 2) func_00176138(&obj->players[1], msg);\n'
+          '        if (D_004B2828[0] >= 3) func_00176138(&obj->players[2], msg);\n'
+          '        if (D_004B2828[0] >= 4) func_00176138(&obj->players[3], msg);'),
+         ('text', '        if (D_004B2828[0] >= 2)\n            func_001761D8(&obj->players[1], msg);',
+          '        if (D_004B2828[0] >= 2) func_001761D8(&obj->players[1], msg);\n'
+          '        if (D_004B2828[0] >= 3) func_001761D8(&obj->players[2], msg);\n'
+          '        if (D_004B2828[0] >= 4) func_001761D8(&obj->players[3], msg);'))
+    more('0017C010.c',
+         ('text', 'extern void func_0017C2A0(Obj *obj);',
+          'extern void func_0017C2A0(Obj *obj);\nextern int port_fx_split_delta(void);'),
+         ('text', '    if (obj->track == 0 || D_004B25A0.x10C == 5) {',
+          '    if (obj->track == 0 || D_004B25A0.x10C == 5 || (D_004B25A0.x288 >= 3 && !port_fx_split_delta())) {'),
+         ('text', '    if (D_004B25A0.x288 == 1) {',
+          '    if (D_004B25A0.x288 == 1 || D_004B25A0.x288 >= 3) {'))
+    more('0017C2A0.c',
+         ('text', 'void func_0017C2A0(Hud *hud) {',
+          'extern int port_fx_split_delta(void);\nvoid func_0017C2A0(Hud *hud) {'),
+         ('text', '    if (D_004B2828[0] < 3) {',
+          '    if (D_004B2828[0] < 3 || port_fx_split_delta()) {'))
+    more('00176A80.c',
+         ('text', 'void func_00176A80(struct Obj *arg0) {',
+          'extern int port_fx_split_delta(void);\nvoid func_00176A80(struct Obj *arg0) {'),
+         ('text', '            if (temp_a1 != 0) {\n                func_00176930(arg0, temp_a1, arg0->x11A0, 1.2300000190734863f, 1.2000000476837158f, 0.4000000059604645f);\n            }',
+          '            if (temp_a1 != 0) {\n                func_00176930(arg0, temp_a1, arg0->x11A0, 1.2300000190734863f, 1.2000000476837158f, 0.4000000059604645f);\n            }\n'
+          '            if (arg0->x1310 > 0 && port_fx_split_delta() && arg0->x117C != 0) {\n'
+          '                float split_off[4] = { arg0->x11F0[0] + 3.5f, arg0->x11F0[1] * 1.40f, arg0->x11F0[2] * 0.65f, arg0->x11F0[3] };\n'
+          '                func_00176930(arg0, arg0->x117C, split_off, 1.0f, 1.0f, 1.0f);\n'
+          '            }'))
+    more('00176ED8.c',
+         ('text', 'extern void func_0017C638(Obj *);',
+          'extern void func_0017C638(Obj *);\nextern int port_fx_split_delta(void);'),
+         ('text', '    } else if (obj->x127C != 0) {\n        func_001778D0(obj);',
+          '    } else if (obj->x127C != 0) {\n'
+          '        if (obj->x1310 > 0) {\n'
+          '            if (port_fx_split_delta()) { func_0017C638(obj); --obj->x1310; }\n'
+          '            else { obj->x1310 = 0; if (*(char **)((char *)obj + 0x117C)) (*(char **)((char *)obj + 0x117C))[4] = 0; }\n'
+          '        }\n'
+          '        func_001778D0(obj);'))

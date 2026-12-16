@@ -165,6 +165,10 @@ pub const SETTINGS: &[Setting] = &[
     // start-to-finish progress bar along the center seam with P1-P4 color markers and AI dots.
     // On by default for players, off without dhd.ini so tool runs keep retail output. Live.
     switch("split_minimap", "DHD_SPLIT_MINIMAP", SWITCH, "1", "0"),
+    // 3-4 player split-screen checkpoint split-time board (finding 287, port/patches_effects.py):
+    // re-enables the retail 1P/2P 4-row checkpoint split-time board (M:SS:CC leader + +SS:CC
+    // deltas) in 3-4P quadrants. On by default for players, off without dhd.ini for tools. Live.
+    switch("split_delta", "DHD_SPLIT_DELTA", SWITCH, "1", "0"),
     // The touch controls on phones (finding 141, port/hle/touch.c; the TOUCH CONTROLS pages): the
     // preset, the hand (left mirrors the controls and the HUD), steering by the stick, by tilt or by
     // a four-button D-pad (finding 214; an older dhd.ini has no line and keeps the stick), the size (auto:
