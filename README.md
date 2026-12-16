@@ -1,88 +1,128 @@
-# Downhill Revived — Split-Screen Edition
+# Downhill Revived: edição com tela dividida
 
-A local multiplayer fork of **[Downhill Revived](https://github.com/skuza-oss/downhill-revived)**, the PC port of *Downhill Domination* (PlayStation 2, Incognito Entertainment / SCEA, 2003).
+**Português (Brasil)** · [English](README.en.md)
 
-> **Original Project:** Based on **[skuza-oss/downhill-revived](https://github.com/skuza-oss/downhill-revived)** (**v0.8.13**) by **Skuza**.  
-> If you want the official version, Discord, or support, visit the **[original repository](https://github.com/skuza-oss/downhill-revived)** · **[Official Releases](https://github.com/skuza-oss/downhill-revived/releases/latest)** · **[Players' guide](docs/PLAYING.md)**.
+Jogue *Downhill Domination* (PlayStation 2, 2003) no PC, com tela dividida para até 4 jogadores.
 
----
+### [⬇ Baixar para Windows (versão de teste)](https://github.com/GuiPolezi/downhill-revived-splitscreen/releases/download/teste-0.8.13-1/DownhillRevived-0.8.13-telas-teste-win.zip)
 
-## Why I made this fork
+O arquivo tem 21 MB e já vem compilado. Todas as versões ficam na [página de Releases](https://github.com/GuiPolezi/downhill-revived-splitscreen/releases).
 
-In the original PS2 version of *Downhill Domination*, playing with friends on the same screen was very limited:
-- **2-player Arcade** only had **13 maps**, so you could not play the full game together.
-- **3–4 player split-screen** only had **5 tracks**, **no AI racers**, and no Career or Arcade modes.
+> **A ISO do jogo não está incluída.** Você precisa da sua própria cópia do disco **americano** (`SCUS-97177`). Outras regiões e imagens modificadas não funcionam.
 
-I made this fork so you can play the **full game in local split-screen** with friends and family—with all race tracks, full AI opponents, and (planned) local Career and Arcade modes.
+## Do que você precisa
 
----
+| | Mínimo (cerca de 60 fps em 1x ou 2x) | Recomendado (4x ou mais) |
+|---|---|---|
+| **Sistema** | Windows 10 ou 11, 64 bits | Windows 10 ou 11, 64 bits |
+| **Processador** | 4 threads, de 2016 ou mais novo | 6 núcleos |
+| **Placa de vídeo** | Com Direct3D 12 ou Vulkan; integrada serve | GTX 1060, RX 580 ou melhor |
+| **Memória** | 4 GB | 8 GB |
+| **Espaço em disco** | Cerca de 3 GB, contando a ISO | Cerca de 3 GB, contando a ISO |
 
-## What's New in This Fork
+Esses requisitos são do projeto original. A tela dividida pode exigir mais do PC.
 
-### Already Done
-- **All 24 Race Tracks Unlocked in 3–4 Player Mode**  
-  You can now pick any of the 24 race tracks in 3–4 player mode, both in the main menu and in the pause menu (`NEW LEVEL`), without needing to change your save file.
-- **AI Racers in 3–4 Player Mode**  
-  You can now choose between `RACE` (with AI) and `RACE (no AI)` in 3–4 player Single Event. Empty spots on the starting line are filled with AI riders based on the track type:
-  - **Freeride:** 10 riders total
-  - **Technical Downhill:** 8 riders total
-  - **Mountain Cross:** 6 riders total
-- **Fixed 3–4 Player Start Line, Race Results & 4P Crashes**  
-  Human players are placed properly at the start of the race, unfinished AI riders get accurate estimated times on the results screen, and the 4-player with-AI crashes/freezes (Red Pass FR, Mt. Quintanaroo FR, Zorkovaska MX, Mt. Liddellroch MX) are fixed.
-- **Toggleable Skymaps in 3–4 Player Mode**  
-  Added a live `3-4P Skymaps` toggle under `OPTIONS → REVIVED SETTINGS → Game` (`split_skymap`) to draw sky backgrounds in 3–4 player split-screen (disabled on PS2 due to hardware limits).
-- **Vertical Track Minimap & Matching Overhead Arrows in 3–4 Player Mode**  
-  Added a slim vertical start-to-finish progress bar along the center seam with single-square color-coded markers for P1 (blue), P2 (red), P3 (yellow), P4 (green) and smaller gray squares for AI riders, plus a live `3-4P Minimap` toggle under `REVIVED SETTINGS → Game` (`split_minimap`, on by default). Also fixed 3–4P overhead player arrows so each player keeps their matching color even when AI riders are ahead.
+## Como instalar e jogar
 
----
+1. **[Baixe o `.zip`](https://github.com/GuiPolezi/downhill-revived-splitscreen/releases/download/teste-0.8.13-1/DownhillRevived-0.8.13-telas-teste-win.zip).**
+2. **Extraia tudo:** clique com o botão direito no arquivo, escolha **Extrair Tudo** e selecione uma pasta. Não abra o jogo de dentro do `.zip`.
+3. **Coloque a sua ISO** na pasta extraída, ao lado do `Jogar.bat`, com o nome `jogo.iso`.
+4. **Abra o `Jogar.bat`** com dois cliques.
 
-## Known Issues & Roadmap
+A pasta deve ficar assim:
 
-Tracked on **[Trello](https://trello.com/b/o1cmVnPZ/downhill-revived-splitscreen)**:
+```text
+DownhillRevived-0.8.13-telas-teste
+├── Jogar.bat          abra este
+├── jogo.iso           a sua ISO
+├── dhd64.exe
+├── dxcompiler.dll
+├── dhd.ini
+└── LEIA-ME.txt e licenças
+```
 
-### Known 4-Player Bugs
-*(No open 4-player crashes or bugs.)*
+**Se o Windows mostrar um aviso:** o programa não tem assinatura digital. Se você baixou desta página, clique em **Mais informações** e depois em **Executar assim mesmo**.
 
-### Planned Features
-- **Split-Time / Checkpoint Delta UI** *(in progress)*: Show a time difference popup when players pass a checkpoint.
-- **Local Multiplayer Player Names:** Custom player names in local split-screen (entry, overhead HUD, post-race results, and Career leaderboard).
-- **Split-Screen Career & Arcade Modes:** Play Career, Super Career, and Arcade in local multiplayer.
-- **Local Career Points & Ending:** Keep track of points after each race and show the final leaderboard cutscene at the end.
+## Controles
 
----
+Controles de Xbox, PlayStation, Switch Pro, 8BitDo e muitos outros são reconhecidos automaticamente. Na tela dividida, use um controle para cada jogador.
 
-## Original Features (from Downhill Revived)
+Também dá para jogar no teclado:
 
-Everything from Skuza's Downhill Revived is still here:
-- Modern PC graphics (Direct3D 12, Vulkan, or Metal), 60+ fps (up to 240 fps), high resolution (1x–8x), and widescreen support.
-- `REVIVED SETTINGS` in the in-game `OPTIONS` menu, sharp text, Unlock All, movies, memory card saves, texture packs, mouse menu support, and Discord Rich Presence.
-- Works with most controllers (Xbox, DualSense, DualShock 4, Switch Pro, 8BitDo, etc.) and keyboard.
-- Online races for 2–10 players (experimental).
+| Tecla | O que faz |
+|---|---|
+| Setas | Navegar nos menus; virar e inclinar |
+| Espaço ou X | Confirmar; pedalar (duas vezes: arrancada) |
+| Enter | START: iniciar a corrida e pausar |
+| Esc | Voltar; pausar durante a corrida |
+| S ou Backspace | Frear |
+| W | Arrancada |
+| F | Derrapar |
+| Z / C | Soco / chute |
+| A / D / Q / E | Manobras; E também é o pulo |
+| Tab + cima ou baixo | Trocar a câmera |
 
-Full feature list and guide: [docs/PLAYING.md](docs/PLAYING.md).
+Para mudar os botões, abra **OPTIONS → REVIVED SETTINGS → Controls** no jogo.
 
----
+## O que há de novo na tela dividida
 
-## Downloads & Building
+No PS2, o modo para 3 ou 4 jogadores tinha só 5 pistas e nenhum adversário controlado pelo computador. Esta edição traz:
 
-I will add a **downloadable release** here once I finish adding the features I want.
+- **As 24 pistas de corrida** liberadas para 3 ou 4 jogadores, sem mudar o seu progresso salvo.
+- **Adversários controlados pelo computador:** escolha `RACE` para correr com eles ou `RACE (no AI)` para correr só entre amigos.
+- **Minimapa** com a posição de cada jogador: P1 azul, P2 vermelho, P3 amarelo e P4 verde.
+- **Diferença de tempo** nos checkpoints.
+- **Céu ao fundo**, opcional.
+- **Correções** na largada, nos resultados e em travamentos com 4 jogadores.
 
-For now, you can build it from source (you will need your own **USA disc `.iso` / `SCUS-97177`**; no game files are included in this repo):
-1. Follow the build steps in [docs/BUILDING.md](docs/BUILDING.md).
-2. Select your USA `SCUS-97177` ISO the first time you start the game.
+As opções da tela dividida ficam em **OPTIONS → REVIVED SETTINGS → Game**.
 
----
+Carreira e Arcade em tela dividida para o jogo completo ainda estão nos planos e **não estão prontos**.
 
-## Legal Notice
+## Configurações e jogo salvo
 
-- This is an unofficial fan project. It is not made or supported by Sony Interactive Entertainment, Incognito Entertainment, or anyone who owns the rights to the game.
-- This repository has **no game files**: no disc image, no game code, no textures, no sound, no music, no movies, and no BIOS. You must use your own copy of the USA disc (`SCUS-97177`).
-- If you enjoy this port, please consider supporting **Skuza** on **[Ko-fi](https://ko-fi.com/skuza)**.
+Resolução, tela cheia, widescreen, limite de fps e outros ajustes ficam em **OPTIONS → REVIVED SETTINGS**. Tudo é guardado na pasta do jogo:
 
----
+| Arquivo ou pasta | Para que serve |
+|---|---|
+| `dhd.ini` | Suas configurações |
+| `saves` | Seu progresso; aparece depois que você salva pela primeira vez |
+| `dhd.log` | Registro da última vez que o jogo abriu |
 
-## Credits & Licence
+**Para atualizar:** extraia a versão nova em outra pasta e copie para ela `jogo.iso`, `dhd.ini` e `saves`.
 
-- Original port and decompilation by **Skuza** and contributors.
-- Built using PCSX2, ps2sdk, SDL, wgpu, WABT, libmpeg2, OpenGOAL, splat, objdiff, decomp.me, and others ([docs/CREDITS.md](docs/CREDITS.md)).
-- Licensed under **[GPL-3.0-or-later](LICENSE)**. The original game, its data, names, and trademarks belong to their owners.
+**Para desinstalar:** apague a pasta do jogo. Se quiser manter o progresso, copie `saves` antes.
+
+## Problemas comuns
+
+| Problema | O que fazer |
+|---|---|
+| Aparece "Falta a ISO do jogo" | Confira se a ISO está ao lado do `Jogar.bat` com o nome `jogo.iso`. O Windows pode esconder o final do nome e deixar o arquivo como `jogo.iso.iso`: ative **Exibir → Extensões de nomes de arquivos** para ver. |
+| O jogo não aceita a ISO | Use uma cópia sem modificações do disco americano, `SCUS-97177`. |
+| O jogo não abre ou fecha sozinho | Extraia o `.zip` inteiro e atualize o driver da placa de vídeo. |
+| Está lento | Diminua a resolução em **REVIVED SETTINGS → Graphics** e feche outros programas. |
+| O controle não responde | Conecte o controle antes de abrir o jogo e feche programas que mudam os botões. |
+
+Não resolveu? Envie o arquivo `dhd.log` para quem compartilhou o jogo com você e conte o que aconteceu. Se você já abriu o jogo de novo depois do problema, envie também o `dhd-previous.log`.
+
+## Situação desta versão
+
+Esta é uma **versão de teste**, verificada em um único PC com GTX 1060.
+
+- **Funcionou:** abrir o jogo, os menus e a corrida de demonstração, a quase 60 fps.
+- **Ainda não verificado nesta versão:** corrida completa, controles, tela dividida, som, salvamento e modo online.
+
+## Compilar o código
+
+Só é necessário para quem quer modificar o projeto. Siga o guia [docs/BUILDING.md](docs/BUILDING.md), em inglês. O [guia completo do jogador](docs/PLAYING.md) também está em inglês.
+
+## Aviso legal
+
+Este é um projeto de fãs, sem ligação com a Sony Interactive Entertainment, a Incognito Entertainment ou outros donos dos direitos do jogo. A ISO, as texturas, as músicas e os vídeos não são distribuídos aqui: o jogo lê tudo da sua própria cópia do disco. O jogo original, seus dados, nomes e marcas pertencem aos respectivos donos.
+
+## Créditos e licença
+
+- Projeto original: **[Downhill Revived](https://github.com/skuza-oss/downhill-revived)**, de **Skuza** e colaboradores. Se gostou, apoie no [Ko-fi](https://ko-fi.com/skuza).
+- Edição com tela dividida: **[Hajimbo04](https://github.com/Hajimbo04/downhill-revived-splitscreen)**.
+- Outros projetos usados: [docs/CREDITS.md](docs/CREDITS.md).
+- Licença: **[GPL-3.0-or-later](LICENSE)**.
