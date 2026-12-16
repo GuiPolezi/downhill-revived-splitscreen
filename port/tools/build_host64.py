@@ -61,8 +61,13 @@ ROOT = Path(__file__).resolve().parents[2]
 WABT = (DEVCACHES / 'wabt/wabt-1.0.42')
 WASI = (DEVCACHES / 'wasi-sdk/wasi-sdk-34.0-x86_64-windows')
 LLVM = (Path.home() / 'scoop/apps/llvm/current/bin')
+# The installed Visual Studio and Windows SDK; without them, the same files unpacked under DEVCACHES
 MSVC = Path('C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/MSVC/14.51.36231')
+if not MSVC.is_dir() and (DEVCACHES / 'msvc/VC/Tools/MSVC/14.51.36231').is_dir():
+    MSVC = DEVCACHES / 'msvc/VC/Tools/MSVC/14.51.36231'
 SDK = Path('C:/Program Files (x86)/Windows Kits/10')
+if not (SDK / 'Include/10.0.26100.0').is_dir() and (DEVCACHES / 'winsdk').is_dir():
+    SDK = DEVCACHES / 'winsdk'
 VERSION = '10.0.26100.0'
 SOURCE = ROOT / 'port/host64'
 
