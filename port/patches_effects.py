@@ -19,7 +19,7 @@ port/patches.py's PATCHES (same entry kinds, same checks).
   and MSCNT words are VIF NOPs.
 """
 
-FX = 'extern int port_fx_shadows(void), port_fx_lens_flare(void), port_fx_particles(void), port_fx_split_skymap(void), port_fx_split_delta(void);\n'
+FX = 'extern int port_fx_shadows(void), port_fx_lens_flare(void), port_fx_particles(void), port_fx_split_skymap(void), port_fx_split_delta(void), port_fx_split_lens_flare(void);\n'
 
 
 def add(PATCHES):
@@ -31,10 +31,19 @@ def add(PATCHES):
          ('text', 'extern void func_0021E1B0(float *, float *);', 'extern void func_0021E1B0(float *, float *);\n' + FX),
          ('text', 'if ((particle->flags >> buffer) & 1) {', 'if (((particle->flags >> buffer) & 1) && port_fx_shadows()) {'))
     # Sun glow: the sun asks for no glow chain.
+    # 3-4P lens flare (finding 288): retail skips flare projection & Z-probes when >= 3 viewports.
     more('00228328.c',
          ('text', 'extern void func_00238740(int, int, int);', 'extern void func_00238740(int, int, int);\n' + FX),
+         ('text', '    if (func_0023D608() >= 3) return 0;',
+          '    if (func_0023D608() >= 3 && !port_fx_split_lens_flare()) return 0;'),
          ('text', '                func_00238740((int)(proj.x * 16.0f), (int)(proj.y * 16.0f), index);',
           '                if (port_fx_shadows()) func_00238740((int)(proj.x * 16.0f), (int)(proj.y * 16.0f), index);'))
+    # 3-4P lens flare (finding 288): retail skips particle/pickup flare collection at 4 players.
+    more('00228090.c',
+         ('text', 'extern int func_0023D608(void);',
+          'extern int func_0023D608(void);\nextern int port_fx_split_lens_flare(void);'),
+         ('text', ' if(*count<74 && func_0023D608()<4) {',
+          ' if(*count<74 && (func_0023D608()<4 || port_fx_split_lens_flare())) {'))
     # Lens flare: the disc and its halo only.
     more('00226588.c',
          ('text', 'extern char D_26D8[];', 'extern char D_26D8[];\n' + FX),

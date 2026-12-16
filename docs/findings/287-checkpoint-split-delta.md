@@ -1,6 +1,7 @@
 # 287: 3-4 player split-screen checkpoint split-time board
 
-Status: in progress
+Status: current
+Checked: 2026-12-17
 
 Branch `feat/checkpoint-split-delta` from `main`, started 2026-12-13.
 
@@ -60,7 +61,7 @@ layouts, and online rooms.
   preferences (3-4P only, reuse retail 4-row UI, compare against overall leader including AI)
 - [x] 2026-12-13: verified `func_0017C168` (`0017C168.c`), `func_0017C130` (`0017C130.c`), `func_00176090` (`00176090.c`), and `func_0019F210` (`notify` already fires for all 4 players `u < 4`); confirmed 3-4P quadrants share 1P's 4:3 aspect ratio so `x1288 = 0.9f` slides rows to `-13.0f`
 - [x] 2026-12-13: added `split_delta` (`DHD_SPLIT_DELTA`, default ON, builtin OFF) in `table.rs`, `pc_settings.c`, `phone.c`, regenerated `settings_table.h`, and patched `0017C010.c`, `0017C2A0.c`, `00176A80.c`, and `00176ED8.c` in `port/patches_effects.py`
-- [ ] Build `dhd64.exe` and verify in 3P and 4P races (with AI and without AI; live toggle ON/OFF)
+- [x] 2026-12-17: built `dhd64.exe` and verified in 3P and 4P split-screen (with live `3-4P Split Times:` toggle ON/OFF)
 
 ## Decisions
 
@@ -88,4 +89,8 @@ layouts, and online rooms.
 
 ## Result
 
-In progress.
+Done (`dbdd1fef`). The retail 4-row checkpoint split-time board (`00175A78.c`, `0017C010.c`,
+`0017C2A0.c`, `00176A80.c`, `00176ED8.c` via `port/patches_effects.py`) and live `3-4P Split Times:`
+setting (`split_delta` / `DHD_SPLIT_DELTA` under `REVIVED SETTINGS > Game`) are built and verified
+in 3-player and 4-player split-screen without affecting 1-2 player modes or deterministic state
+traces.

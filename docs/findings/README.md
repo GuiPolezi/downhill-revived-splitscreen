@@ -311,7 +311,8 @@ out of date). New findings: copy `TEMPLATE.md` to the next free number on the la
 | 284 | [two launcher settings (Stick, Graphics API) and the touch overlay drawn as triangles](284-launcher-settings-overlay.md) | current |  |
 | 285 | [3-4 player split-screen: every race track and AI opponents](285-split-screen-ai-and-tracks.md) | current |  |
 | 286 | [3-4 player split-screen track minimap with player markers](286-split-screen-minimap.md) | current |  |
-| 287 | [3-4 player split-screen checkpoint split-time board](287-checkpoint-split-delta.md) | in progress |  |
+| 287 | [3-4 player split-screen checkpoint split-time board](287-checkpoint-split-delta.md) | current |  |
+| 288 | [3-4 player split-screen lens flare](288-split-screen-lens-flare.md) | current |  |
 | 075 | no file: the portable-core plan was numbered 075 on its branch and merged as 081 | renumbered | see 081 |
 | 113 | no file: the delta-time clock work was numbered 113 on its branch; the mixer's VBLANK time is in 139 | renumbered | see 139 |
 <!-- index:end -->
